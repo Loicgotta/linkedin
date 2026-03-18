@@ -1,34 +1,40 @@
 # Agent Vocal IA - Speech to Speech
 
-Agent conversationnel vocal qui utilise OpenAI pour la reconnaissance vocale (Whisper), la génération de réponses (GPT-4o) et la synthèse vocale (TTS).
+Agent conversationnel vocal utilisant l'**OpenAI Realtime API** (WebSocket) pour du speech-to-speech natif avec latence minimale.
 
-Quand vous demandez de "publier" ou "poster" quelque chose, l'agent envoie automatiquement une requête POST au webhook configuré avec la description du contenu à publier.
+Quand vous demandez de "publier" ou "poster" quelque chose, l'agent appelle automatiquement un outil qui envoie une requête POST au webhook n8n configuré.
 
-## Installation
+## Architecture
+
+```
+Navigateur (micro) ←→ FastAPI WebSocket ←→ OpenAI Realtime API
+                                ↓
+                         Webhook n8n (POST)
+```
+
+- **Frontend** : capture micro + lecture audio PCM16 en temps réel
+- **Backend** : proxy WebSocket entre le navigateur et OpenAI, gestion des function calls
+- **OpenAI Realtime API** : speech-to-speech natif (pas de chaîne Whisper→GPT→TTS)
+
+## Déploiement sur Render
+
+1. Créez un nouveau **Web Service** sur Render
+2. Connectez ce repo
+3. Render détectera le `Dockerfile` automatiquement
+4. Configurez les variables d'environnement :
+   - `OPENAI_API_KEY` : votre clé API OpenAI
+   - `WEBHOOK_URL` : URL du webhook n8n
+
+## Développement local
 
 ```bash
-# Installer les dépendances système (Ubuntu/Debian)
-sudo apt-get install portaudio19-dev mpv
-
-# Installer les dépendances Python
 pip install -r requirements.txt
+
+# Configurez .env
+echo "OPENAI_API_KEY=sk-..." > .env
+echo "WEBHOOK_URL=https://..." >> .env
+
+python server.py
 ```
 
-## Configuration
-
-Créez un fichier `.env` à la racine :
-
-```
-OPENAI_API_KEY=votre-clé-openai
-WEBHOOK_URL=https://votre-webhook-url
-```
-
-## Utilisation
-
-```bash
-python agent.py
-```
-
-- Parlez dans votre microphone pour interagir
-- Dites "publie", "poste" ou "partage" suivi du contenu pour déclencher le webhook
-- Ctrl+C pour quitter
+Ouvrez http://localhost:8000 et cliquez sur le micro.
