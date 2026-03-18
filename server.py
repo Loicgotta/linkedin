@@ -25,7 +25,7 @@ WEBHOOK_URL = os.getenv(
     "WEBHOOK_URL",
     "https://n8n.srv793731.hstgr.cloud/webhook-test/19e5eb4c-a4ec-4069-9737-75aabc31a63e",
 )
-OPENAI_REALTIME_URL = "wss://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview"
+OPENAI_REALTIME_URL = "wss://api.openai.com/v1/realtime?model=gpt-4o-mini-realtime-preview"
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("agent")
