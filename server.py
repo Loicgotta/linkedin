@@ -49,7 +49,7 @@ SESSION_CONFIG = {
     "session": {
         "modalities": ["audio", "text"],
         "instructions": SYSTEM_INSTRUCTIONS,
-        "voice": "nova",
+        "voice": "coral",
         "input_audio_format": "pcm16",
         "output_audio_format": "pcm16",
         "input_audio_transcription": {"model": "whisper-1"},
